@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { onSessionExpired } from "./lib/api";
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest, onSessionExpired } from "./lib/api";
 import { useMe } from "./lib/hooks";
 import { matchRoutePath, useRouter } from "./lib/router";
 import { AppShell } from "./components/AppShell";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
 import { SessionExpiredModal } from "./components/SessionExpiredModal";
-import { ApprovalsPage } from "./pages/ApprovalsPage";
+const ApprovalsPage = React.lazy(()=>import("./pages/ApprovalsPage").then(module=>({default:module.ApprovalsPage})));
 import {
   AcceptInvitePage,
   ForgotPasswordPage,
@@ -15,20 +16,22 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from "./pages/AuthPages";
-import { CatalogPage } from "./pages/CatalogPage";
-import { CustomersPage } from "./pages/CustomersPage";
+const CatalogPage = React.lazy(()=>import("./pages/CatalogPage").then(module=>({default:module.CatalogPage})));
+const CustomersPage = React.lazy(()=>import("./pages/CustomersPage").then(module=>({default:module.CustomersPage})));
+import { QuickQuote } from "./pages/QuickQuote";
 import { HomePage } from "./pages/HomePage";
-import { InboxPage } from "./pages/InboxPage";
-import { OnboardingPage } from "./pages/OnboardingPage";
-import { QuoteStudioPage } from "./pages/QuoteStudioPage";
+const InboxPage = React.lazy(()=>import("./pages/InboxPage").then(module=>({default:module.InboxPage})));
+const OnboardingPage = React.lazy(()=>import("./pages/OnboardingPage").then(module=>({default:module.OnboardingPage})));
+const QuoteStudioPage = React.lazy(()=>import("./pages/QuoteStudioPage").then(module=>({default:module.QuoteStudioPage})));
 import { QuotesListPage } from "./pages/QuotesListPage";
-import { RfqWorkbenchPage } from "./pages/RfqWorkbenchPage";
+const RfqWorkbenchPage = React.lazy(()=>import("./pages/RfqWorkbenchPage").then(module=>({default:module.RfqWorkbenchPage})));
 import { SampleWalkthroughPage } from "./pages/SampleWalkthroughPage";
-import { SettingsPage } from "./pages/SettingsPage";
+const SettingsPage = React.lazy(()=>import("./pages/SettingsPage").then(module=>({default:module.SettingsPage})));
 
 const PUBLIC_PATHS = new Set([
   "/",
   "/sample",
+  "/estimate",
   "/login",
   "/register",
   "/verify-email",
@@ -42,15 +45,16 @@ const ProtectedRoute: React.FC<{
   onOpenShortcuts: () => void;
 }> = ({ children, onOpenShortcuts }) => {
   const { pathname, search, navigate } = useRouter();
-  const { data: me, isLoading, isFetching, isError } = useMe(true);
+  const { data: me, isLoading, isFetching, isError, error, refetch } = useMe(true);
 
   useEffect(() => {
+    if (isError && error?.status !== 401) return;
     if (!isLoading && (isError || !me)) {
       navigate(`/login?next=${encodeURIComponent(pathname + search)}`, { replace: true });
     } else if (!isLoading && !isFetching && me && !me.workspace && pathname !== "/onboarding") {
       navigate("/onboarding", { replace: true });
     }
-  }, [isLoading, isFetching, isError, me, pathname, search, navigate]);
+  }, [isLoading, isFetching, isError, error, me, pathname, search, navigate]);
 
   if (isLoading) {
     return (
@@ -69,6 +73,10 @@ const ProtectedRoute: React.FC<{
     );
   }
 
+  if (isError && error?.status !== 401) return <main className="qa-offline">
+    <h1>Workspace unavailable</h1><p>Couldn’t load this workspace. Check your connection and try again.</p>
+    <button className="btn btn-primary" onClick={()=>void refetch()}>Retry</button> <a href="/">Back to home</a>
+  </main>;
   if (!me || !me.workspace) return null;
 
   return <AppShell onOpenShortcuts={onOpenShortcuts}>{children}</AppShell>;
@@ -106,10 +114,17 @@ export const App: React.FC = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [pathname]);
 
+  const service = useQuery({
+    queryKey:["availability"], enabled:pathname==="/",
+    queryFn:()=>apiRequest<{workspace:boolean;registration:boolean}>("/availability"),
+    staleTime:30000,
+  });
   let content: React.ReactNode = null;
 
   if (pathname === "/") {
-    content = <HomePage onOpenShortcuts={() => setShortcutsOpen(true)} />;
+    content = <HomePage availability={service.data} onOpenShortcuts={() => setShortcutsOpen(true)} />;
+  } else if (pathname === "/estimate") {
+    content = <QuickQuote />;
   } else if (pathname === "/sample") {
     content = <SampleWalkthroughPage />;
   } else if (pathname === "/login") {
@@ -170,7 +185,9 @@ export const App: React.FC = () => {
 
   return (
     <>
-      {content}
+      <React.Suspense fallback={<div className="qa-wait" role="status"><Loader2 size={23}/> Loading workspace…</div>}>
+        {content}
+      </React.Suspense>
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <SessionExpiredModal open={sessionExpiredOpen} onClose={() => setSessionExpiredOpen(false)} />
     </>

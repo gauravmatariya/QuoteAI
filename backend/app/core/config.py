@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     default_currency: str = Field(default="INR", alias="DEFAULT_CURRENCY")
 
     @property
+    def database_configured(self) -> bool:
+        return not self.is_production or "mongodb_uri" in self.model_fields_set
+
+    @property
     def is_production(self) -> bool:
         return self.app_env.lower() == "production"
 

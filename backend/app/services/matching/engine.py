@@ -656,7 +656,14 @@ def _match_with_index(
     score_margin = round(top_score - second_score, 4) if top_compatible else 0.0
 
     # Abstention State Machine
-    if was_code_or_alias_blocked:
+    grade_choices = re.search(
+        r"\b(?:ss|aisi)\s*-?\s*(304L?|316L?)\s*(?:or|/|vs\.?)\s*(?:(?:ss|aisi)\s*-?\s*)?(304L?|316L?)\b",
+        raw_text, re.IGNORECASE,
+    )
+    if grade_choices and grade_choices[1].upper() != grade_choices[2].upper():
+        match_state = MatchState.CONFLICT
+        conflicts.append("Multiple steel grades requested. Confirm one grade with the buyer.")
+    elif was_code_or_alias_blocked:
         # Buyer explicitly requested a part code / approved alias whose specs conflicted!
         match_state = MatchState.CONFLICT
     elif not top_compatible:

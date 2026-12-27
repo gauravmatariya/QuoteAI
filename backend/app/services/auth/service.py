@@ -145,6 +145,8 @@ async def dispatch_email(
                         "text": body,
                     },
                 )
+                if cfg.is_production and not resp.is_success:
+                    delivery_status = "delivery_failed"
                 if resp.status_code in (200, 201, 202):
                     delivery_status = "sent"
         except httpx.HTTPError:
@@ -236,6 +238,8 @@ async def register_user(
     """Create a user account and dispatch a single-use email verification token."""
     cfg = settings or get_settings()
     norm_email = _normalize_email(email)
+    if cfg.is_production and (not cfg.resend_api_key or "@example.com" in cfg.email_from):
+        raise QuoteAIError(503, "EMAIL_UNAVAILABLE", "Account verification is currently unavailable. Please try again later.")
     check_rate_limit(f"register:{client_ip}:{norm_email}", limit=10, window_seconds=60)
 
     if not password.strip() or len(password) < 8:
@@ -300,7 +304,7 @@ async def register_user(
         },
         "verification_required": True,
         "email_delivery_status": delivery_status,
-        "setup_required": delivery_status == "setup_required",
+        "setup_required": delivery_status in {"setup_required", "delivery_failed"},
     }
     if not cfg.is_production:
         out["dev_outbox"] = {

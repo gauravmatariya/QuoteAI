@@ -305,6 +305,7 @@ export interface AuthActionResponse {
   message?: string;
   ok?: boolean;
   email_delivery_mode?: string;
+  email_delivery_status?: string;
   setup_required?: boolean;
   dev_outbox?: DevOutboxItem | null;
   user?: AuthMeResponse["user"];

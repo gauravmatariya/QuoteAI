@@ -1,45 +1,52 @@
 import React, { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Info, Loader2, MailCheck } from "lucide-react";
-import { api, QuoteAIApiError } from "../lib/api";
+import { api, QuoteAIApiError, setActiveWorkspaceId } from "../lib/api";
 import { queryClient } from "../lib/hooks";
 import { Link, useRouter } from "../lib/router";
 import type { DevOutboxItem } from "../types/api";
 import { Logo } from "../components/Logo";
 
-const AuthLayout: React.FC<{
-  title: string;
-  subtitle: string;
-  children: React.ReactNode;
-}> = ({ title, subtitle, children }) => (
-  <div
-    style={{
-      minHeight: "100dvh",
-      display: "flex",
-      flexDirection: "column",
-      background: "var(--color-canvas)",
-      padding: "24px 16px",
-    }}
-  >
-    <div style={{ maxWidth: 440, width: "100%", margin: "24px auto 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <Link to="/" style={{ textDecoration: "none", color: "var(--color-ink)" }}>
-          <Logo variant="wordmark" size={30} />
-        </Link>
-        <Link to="/sample" className="text-xs" style={{ fontWeight: 600 }}>
-          Try sample RFQ
-        </Link>
-      </div>
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "../lib/api";
+import { Eye, EyeOff } from "lucide-react";
+import { Fastener } from "../components/Fastener";
 
-      <div className="card card-padded" style={{ padding: 28 }}>
-        <h1 className="page-title" style={{ fontSize: "1.5rem", marginBottom: 6 }}>
-          {title}
-        </h1>
-        <p className="text-sm text-muted" style={{ margin: "0 0 20px" }}>
-          {subtitle}
-        </p>
-        {children}
+function PasswordField(props:React.InputHTMLAttributes<HTMLInputElement>){
+  const [show,toggle]=useState(false);
+  return <span className="qa-field"><input {...props} type={show?"text":"password"}/>
+    <button type="button" onClick={()=>toggle(v=>!v)} aria-label={show?"Hide password":"Show password"} aria-pressed={show}>
+      {show?<EyeOff size={18}/>:<Eye size={18}/>}
+    </button></span>
+}
+
+function AuthAccess({children}:{children:React.ReactNode}) {
+  const {pathname}=useRouter();
+  const status=useQuery({queryKey:["availability"],queryFn:()=>apiRequest<{workspace:boolean;registration:boolean}>("/availability"),staleTime:30000});
+  const registration=pathname==="/register"||pathname==="/forgot-password";
+  if(status.isPending)return <p role="status">Checking workspace availability…</p>;
+  if(status.data && (!status.data.workspace || (registration && !status.data.registration)))return <>
+    <div role="status" className="alert alert-pending">{!status.data.workspace?"Workspaces are temporarily unavailable. You can still try the sample quote calculator.":"Email delivery is unavailable. Account creation and password resets are paused."}</div>
+    <Link to="/estimate" className="btn btn-primary">Try the sample calculator</Link>{" "}
+    <button type="button" className="btn btn-secondary" disabled={status.isFetching} onClick={()=>void status.refetch()}>Retry</button>
+  </>;
+  return <>{children}</>;
+}
+
+const AuthLayout: React.FC<{title:string;subtitle:string;children:React.ReactNode}> = ({ title,subtitle,children }) => (
+  <div className="qa-auth">
+    <main className="qa-auth-panel">
+      <div className="qa-auth-header">
+        <Link to="/" aria-label="QuoteAI home"><Logo variant="wordmark" size={33}/></Link>
+        <Link to="/sample" className="text-sm">Try sample RFQ ↗</Link>
       </div>
-    </div>
+      <h1 className="page-title">{title}</h1>
+      <p className="text-sm text-muted" style={{margin:"0 0 24px",lineHeight:1.6}}>{subtitle}</p>
+      <AuthAccess>{children}</AuthAccess>
+    </main>
+    <aside className="qa-auth-art"><Fastener/><div className="qa-kicker"><i/>QuoteAI for distributors</div>
+      <h2>Check the part.<br/>Then quote the price.</h2>
+      <p>Keep the buyer’s request, catalogue match and pricing decisions together from enquiry to approval.</p>
+    </aside>
   </div>
 );
 
@@ -66,14 +73,18 @@ export const LoginPage: React.FC = () => {
     setSubmitting(true);
     try {
       await api.login({ email: email.trim(), password });
+      setActiveWorkspaceId(null);
+      queryClient.clear();
+      sessionStorage.removeItem("quoteai_sample_reply");
       const me = await queryClient.fetchQuery({
         queryKey: ["me"],
         queryFn: () => api.me(),
       });
       const next = searchParams.get("next");
+      setActiveWorkspaceId(me.workspace?._id ?? null);
       if (!me.workspace) {
         navigate("/onboarding", { replace: true });
-      } else if (next && next.startsWith("/")) {
+      } else if (next && /^\/(inbox|catalog|customers|rfqs|quotes|approvals|settings|accept-invite)(?:[/?#]|$)/.test(next)) {
         navigate(next, { replace: true });
       } else {
         navigate("/inbox", { replace: true });
@@ -97,6 +108,9 @@ export const LoginPage: React.FC = () => {
     try {
       const res = await api.resendVerification(email.trim());
       setResendCooldown(60);
+      if (["setup_required","delivery_failed"].includes(res.email_delivery_status || "")) {
+        throw new Error("Email delivery unavailable");
+      }
       setResendInfo(res.message ?? "Verification email dispatched if account exists.");
     } catch (err) {
       setError(err instanceof QuoteAIApiError ? err.message : "Could not resend verification.");
@@ -159,8 +173,7 @@ export const LoginPage: React.FC = () => {
               Forgot password?
             </Link>
           </div>
-          <input
-            type="password"
+          <PasswordField
             required
             autoComplete="current-password"
             className="input"
@@ -253,8 +266,7 @@ export const RegisterPage: React.FC = () => {
           <div className="alert alert-confirmed">
             <CheckCircle2 size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
-              <strong>Account created for {email}.</strong> Check your inbox for the verification
-              link before signing in.
+              <strong>Account created for {email}.</strong> {setupRequired ? "Email verification is pending." : "Check your inbox for the verification link before signing in."}
             </div>
           </div>
 
@@ -328,8 +340,7 @@ export const RegisterPage: React.FC = () => {
 
           <label className="field">
             <span className="field-label">Password (minimum 8 characters)</span>
-            <input
-              type="password"
+            <PasswordField
               required
               minLength={8}
               autoComplete="new-password"
@@ -372,8 +383,10 @@ export const VerifyEmailPage: React.FC = () => {
   const [status, setStatus] = useState<"idle" | "verifying" | "verified" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
 
+  const verifying = React.useRef("");
   useEffect(() => {
-    if (!initialToken) return;
+    if (!initialToken || verifying.current === initialToken) return;
+    verifying.current = initialToken;
     setStatus("verifying");
     api
       .verifyEmail(initialToken)
@@ -511,6 +524,9 @@ export const ForgotPasswordPage: React.FC = () => {
     setSubmitting(true);
     try {
       const res = await api.forgotPassword(email.trim());
+      if (res.setup_required || res.email_delivery_status === "delivery_failed") {
+        throw new Error("Email delivery unavailable");
+      }
       setSent(true);
       if (res.dev_outbox) setDevOutbox(res.dev_outbox);
     } catch (err) {
@@ -655,8 +671,7 @@ export const ResetPasswordPage: React.FC = () => {
           </label>
           <label className="field">
             <span className="field-label">New Password</span>
-            <input
-              type="password"
+            <PasswordField
               required
               minLength={8}
               className="input"
@@ -666,8 +681,7 @@ export const ResetPasswordPage: React.FC = () => {
           </label>
           <label className="field">
             <span className="field-label">Confirm Password</span>
-            <input
-              type="password"
+            <PasswordField
               required
               minLength={8}
               className="input"

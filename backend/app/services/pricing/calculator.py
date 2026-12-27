@@ -381,6 +381,7 @@ def calculate_quote_pricing(
     max_discount_threshold = to_decimal(policy.max_discount_pct, field_name="max_discount_pct")
     max_auto_total = to_decimal(policy.max_auto_quote_total, field_name="max_auto_quote_total")
 
+    allocated: dict[str, Decimal] = {}
     for idx, item in enumerate(line_inputs, start=1):
         line_no = int(item.get("line_no") or idx)
         product = None
@@ -429,7 +430,7 @@ def calculate_quote_pricing(
                 )
             else:
                 req_qty_raw = converted
-                if item.get("quoted_qty") is None or item.get("quoted_qty") == item.get("requested_qty"):
+                if item.get("quoted_qty") is None or (not qty_change_confirmed and quoted_qty_raw == to_decimal(item["requested_qty"])):
                     quoted_qty_raw = converted
 
         moq = to_decimal((product or {}).get("moq", "1"), field_name="moq")
@@ -579,6 +580,14 @@ def calculate_quote_pricing(
             stale_hours=int(policy.stock_stale_hours),
             as_of=now,
         )
+        # All lines for one product draw from the same available-to-promise snapshot.
+        if product and snap:
+            pid = str(product["_id"])
+            used = allocated.get(pid, Decimal(0))
+            available = max(Decimal(0), to_decimal(stock_info["stock_available"]) - used)
+            stock_info["stock_available"] = fmt_qty_str(available)
+            stock_info["stock_shortage"] = fmt_qty_str(max(Decimal(0), quoted_qty_raw - available))
+            allocated[pid] = used + max(Decimal(0), quoted_qty_raw)
         if stock_info["stock_stale"] and policy.require_approval_on_stale_stock:
             _add_flag(
                 "STALE_STOCK",

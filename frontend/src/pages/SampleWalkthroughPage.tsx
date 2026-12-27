@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AlertCircle, Loader2, RefreshCw } from "lucide-react";
-import { api, QuoteAIApiError, setActiveWorkspaceId } from "../lib/api";
+import { QuickQuote } from "./QuickQuote";
+import { apiRequest, api, QuoteAIApiError, setActiveWorkspaceId } from "../lib/api";
 import { queryClient } from "../lib/hooks";
 import { Link, useRouter } from "../lib/router";
 import { Logo } from "../components/Logo";
@@ -10,13 +11,20 @@ export const SampleWalkthroughPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
+  const [offline,setOffline] = useState(false);
+  const pending = React.useRef<ReturnType<typeof api.bootstrapSample> | null>(null);
   useEffect(() => {
     let active = true;
     setError(null);
-    api
-      .bootstrapSample()
+    pending.current ??= apiRequest<{workspace:boolean}>("/availability").then(status=>{
+      if(!status.workspace) throw new QuoteAIApiError({code:"DB_UNAVAILABLE",message:"Workspace unavailable",status:503});
+      return api.bootstrapSample();
+    });
+    pending.current
       .then(async (res) => {
         if (!active) return;
+        queryClient.clear();
+        setActiveWorkspaceId(null);
         if (res.workspace?._id) {
           setActiveWorkspaceId(res.workspace._id);
         }
@@ -32,6 +40,8 @@ export const SampleWalkthroughPage: React.FC = () => {
       })
       .catch((err) => {
         if (!active) return;
+        pending.current = null;
+        if(err instanceof QuoteAIApiError && err.code==="DB_UNAVAILABLE"){setOffline(true);return;}
         setError(
           err instanceof QuoteAIApiError
             ? err.message
@@ -44,6 +54,7 @@ export const SampleWalkthroughPage: React.FC = () => {
     };
   }, [attempt, navigate]);
 
+  if(offline)return <QuickQuote offline/>;
   return (
     <div
       style={{
@@ -64,7 +75,7 @@ export const SampleWalkthroughPage: React.FC = () => {
             <div className="alert alert-conflict" style={{ textAlign: "left" }}>
               <AlertCircle size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <strong>Sample bootstrap failed:</strong> {error}
+                <strong>Sample workspace unavailable.</strong> {error}
               </div>
             </div>
             <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>

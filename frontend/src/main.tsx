@@ -10,6 +10,8 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
+import "./styles/product.css";
+import "./styles/lab.css";
 import { queryClient } from "./lib/hooks";
 import { RouterProvider } from "./lib/router";
 import { App } from "./App";

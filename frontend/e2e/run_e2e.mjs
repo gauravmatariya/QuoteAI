@@ -60,7 +60,7 @@ function attachListeners(page) {
 }
 
 async function run() {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.QUOTEAI_BROWSER_CHANNEL || undefined });
   try {
     // -----------------------------------------------------------------------
     // Part 1: Responsive Viewport & Zoom Checks on Public Pages + Sample Flow

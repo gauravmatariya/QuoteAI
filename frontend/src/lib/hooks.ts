@@ -22,9 +22,7 @@ export function useMe(enabled = true) {
     queryKey: ["me"],
     queryFn: async () => {
       const data = await api.me();
-      if (data.workspace?._id) {
-        setActiveWorkspaceId(data.workspace._id);
-      }
+      setActiveWorkspaceId(data.workspace?._id ?? null);
       return data;
     },
     enabled,

@@ -143,7 +143,7 @@ export const ClarificationModal: React.FC<ClarificationModalProps> = ({
   const fallbackSampleReply =
     sampleSuggestedReply ||
     draft?.sample_suggested_reply ||
-    "Fictional buyer reply: For Line 2 please quote SS 316 per DIN 933 (2 boxes = 100 pcs). For Line 4 confirm nitrile double-lip sealed 2RS bearing, 10 pcs. Pack size 50 pcs/box is approved.";
+    "Line 2: Please quote SS 316 per DIN 933 (200 pcs). Line 3: SS 316, hex head DIN 933, M8 × 1.25 × 40 mm, 50 pcs/box (100 pcs total).";
 
   return (
     <Modal

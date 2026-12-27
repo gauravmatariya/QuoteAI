@@ -90,7 +90,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onOpenShortcuts })
       const res = await api.resetSample();
       await queryClient.invalidateQueries();
       if (res.rfq?._id) {
-        navigate(`/rfqs/${res.rfq._id}`);
+        navigate(`/rfqs/${res.rfq._id}?sample=1`);
       }
     } finally {
       setResettingSample(false);
@@ -239,7 +239,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onOpenShortcuts })
                   onClick={() => {
                     setActiveWorkspaceId(ws._id);
                     setWsOpen(false);
-                    queryClient.invalidateQueries();
+                    navigate("/inbox", { replace: true });
+                    void queryClient.resetQueries();
                   }}
                 >
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{ws.name}</span>

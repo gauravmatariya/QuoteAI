@@ -18,3 +18,10 @@ fixtures/golden/
 **/__pycache__/
 *.pyc
 *.pyo
+.mypy_cache/
+.hypothesis/
+.ruff_cache/
+.pytest_cache/
+frontend/dist/
+*.tsbuildinfo
+*.log

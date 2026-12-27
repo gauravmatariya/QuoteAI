@@ -1123,11 +1123,10 @@ export const RfqWorkbenchPage: React.FC<RfqWorkbenchPageProps> = ({ rfqId }) => 
             <Sparkles size={18} color="var(--color-primary)" style={{ marginTop: 2, flexShrink: 0 }} />
             <div>
               <div style={{ fontWeight: 700, fontSize: 13.5 }}>
-                90-Second Guided Walkthrough (Fictional Kestrel Fasteners Data)
+                Sample enquiry · Kestrel Fasteners
               </div>
               <div className="text-xs text-muted">
-                1) Compare blocked SS 304 vs verified SS 316 · 2) Inspect OCR/source evidence · 3)
-                Apply fictional buyer reply · 4) Review &amp; download SAMPLE quote PDF.
+                Check the grade on line 2, record the buyer’s reply, then confirm the matches and review the quote.
               </div>
             </div>
           </div>

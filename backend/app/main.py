@@ -38,8 +38,9 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Initialize MongoDB indexes on startup and close client gracefully on shutdown."""
     settings = get_settings()
     try:
-        db = get_database(settings)
-        await ensure_indexes(db)
+        if settings.database_configured:
+            db = get_database(settings)
+            await ensure_indexes(db)
     except (PyMongoError, OSError) as exc:
         logger.warning("MongoDB index setup deferred: %s", exc)
     yield
@@ -125,6 +126,10 @@ def create_app() -> FastAPI:
             req_id,
             {"errors": safe_errors},
         )
+
+    @application.exception_handler(PyMongoError)
+    async def unavailable(request: Request, exc: PyMongoError) -> Response:
+        return error_response(503, "DB_UNAVAILABLE", "Workspace services are temporarily unavailable.", request.state.request_id)
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception) -> Response:

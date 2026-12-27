@@ -1380,6 +1380,21 @@ async def draft_clarification(
     return clar_doc
 
 
+def buyer_reply_for_line(reply: str, number: int) -> str:
+    """Only apply a numbered response to the corresponding enquiry line."""
+    parts = re.split(r"\b(?:for\s+)?line\s*(\d+)\b[:\-\s]*", reply, flags=re.IGNORECASE)
+    if len(parts) == 1:
+        return reply.strip()
+    return " ".join(parts[i + 1].strip() for i in range(1, len(parts), 2) if int(parts[i]) == number)
+
+
+def replace_grade_options(description: str, reply: str, grade: str) -> str:
+    pattern = r"\b(?:ss|aisi)\s*-?\s*(?:304L?|316L?)\s*(?:or|/|vs\.?)\s*(?:(?:ss|aisi)\s*-?\s*)?(?:304L?|316L?)\b"
+    if grade not in {"304", "316", "304L", "316L"} or re.search(pattern, reply, re.IGNORECASE):
+        return description
+    return re.sub(pattern, f"SS {grade}", description, flags=re.IGNORECASE)
+
+
 async def record_clarification_reply(
     db: AsyncDatabase[dict[str, Any]],
     *,
@@ -1438,16 +1453,26 @@ async def record_clarification_reply(
             extracted_dict.update({k: v for k, v in update_for_line.items() if v is not None})
             combined_text = f"{combined_text} {' '.join(str(v) for v in update_for_line.values() if v)}"
         else:
-            # Extract line-specific reply clause if buyer wrote "Line 2: ..."
-            line_pattern = re.search(
-                rf"(?:line\s*{lno}\b[:\-\s]*)([^\n]+)", reply_text, flags=re.IGNORECASE
-            )
-            snippet = line_pattern.group(1).strip() if line_pattern else reply_text.strip()
-            combined_text = f"{extracted_dict.get('description', ln['raw_text'])} {snippet}"
-            parsed_reply = parse_line_text(combined_text).model_dump()
-            for k, val in parsed_reply.items():
-                if val is not None and (k in ("grade", "material", "standard", "head_style", "finish", "qty", "unit", "diameter_mm", "length_mm") or not extracted_dict.get(k)):
-                    extracted_dict[k] = val
+            snippet = buyer_reply_for_line(reply_text, lno)
+            if not snippet:
+                continue
+            # Parse just the buyer's correction. Parsing the old request first would
+            # silently retain the original grade and mistake pack size for quantity.
+            correction = parse_line_text(snippet).model_dump()
+            for k in ("grade", "material", "standard", "head_style", "finish", "diameter_mm", "length_mm"):
+                if correction.get(k) is not None:
+                    extracted_dict[k] = correction[k]
+            if correction.get("qty") is not None and correction.get("unit") and not re.search(
+                r"\b(?:pcs?|pieces?)\s*(?:/|per)\s*(?:box|pack)\b", snippet, re.IGNORECASE
+            ):
+                extracted_dict["qty"] = correction["qty"]
+                extracted_dict["unit"] = correction["unit"]
+            combined_text = f"{ln['raw_text']} {snippet}"
+            if correction.get("grade"):
+                combined_text = replace_grade_options(combined_text, snippet, correction["grade"])
+                extracted_dict["description"] = replace_grade_options(
+                    str(extracted_dict.get("description") or ln["raw_text"]), snippet, correction["grade"]
+                )
             extracted_dict["notes"] = (
                 f"{extracted_dict.get('notes') or ''} [Reply: {snippet[:160]}]".strip()
             )

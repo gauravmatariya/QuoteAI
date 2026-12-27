@@ -205,6 +205,8 @@ def get_db_dependency(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> AsyncDatabase[dict[str, Any]]:
     """FastAPI dependency resolving MongoDB database from injected Settings."""
+    if not settings.database_configured:
+        raise QuoteAIError(503, "DB_UNAVAILABLE", "Workspace services are not connected yet.")
     return get_database(settings)
 
 
