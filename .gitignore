@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+
+# Local env & runtime data (never commit secrets or user uploads)
+.env
+.env.local
+.env.*.local
+.vercel/
+.local_data/
+*.db
+*.sqlite3
+tmp/
+screenshots/

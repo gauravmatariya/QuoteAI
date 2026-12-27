@@ -1,0 +1,134 @@
+{
+  "base_url": "https://erp.kestrel-contract.example",
+  "page_size": 2,
+  "items_pages": [
+    {
+      "data": [
+        {
+          "name": "ERP-HEX-M10-40-304",
+          "item_code": "ERP-HEX-M10-40-304",
+          "item_name": "Hex Bolt M10 x 40 DIN 933 SS 304",
+          "description": "Metric Hex Head Bolt M10 x 40 mm Stainless Steel 304 DIN 933",
+          "item_group": "Fasteners",
+          "brand": "Kestrel",
+          "stock_uom": "Nos",
+          "standard_rate": 16.5,
+          "valuation_rate": 11.2,
+          "disabled": 0,
+          "custom_material": "SS",
+          "custom_grade": "304",
+          "custom_standard": "DIN 933"
+        },
+        {
+          "name": "ERP-BRG-6205-2RS",
+          "item_code": "ERP-BRG-6205-2RS",
+          "item_name": "Deep Groove Ball Bearing 6205-2RS",
+          "description": "Single Row Deep Groove Ball Bearing 6205-2RS Sealed 25x52x15 mm",
+          "item_group": "Bearings",
+          "brand": "SKF",
+          "stock_uom": "Nos",
+          "standard_rate": 265.0,
+          "valuation_rate": 185.0,
+          "disabled": 0,
+          "custom_material": "Chrome Steel",
+          "custom_grade": "100Cr6",
+          "custom_standard": "ISO 15"
+        }
+      ]
+    },
+    {
+      "data": [
+        {
+          "name": "ERP-FIT-ELB-12-316",
+          "item_code": "ERP-FIT-ELB-12-316",
+          "item_name": "1/2 inch BSP Male Elbow Fitting SS 316",
+          "description": "Hydraulic Male Elbow 1/2 BSPP Stainless Steel 316",
+          "item_group": "Pipe Fittings",
+          "brand": "SwageLine",
+          "stock_uom": "Nos",
+          "standard_rate": 215.0,
+          "valuation_rate": 145.0,
+          "disabled": 0,
+          "custom_material": "SS",
+          "custom_grade": "316",
+          "custom_standard": "BSPT"
+        }
+      ]
+    }
+  ],
+  "item_prices": [
+    {
+      "name": "IP-0001",
+      "item_code": "ERP-HEX-M10-40-304",
+      "price_list": "Standard Selling",
+      "currency": "INR",
+      "selling": 1,
+      "price_list_rate": 16.5,
+      "min_qty": 1,
+      "valid_from": "2026-01-01",
+      "valid_upto": "2027-12-31"
+    },
+    {
+      "name": "IP-0002",
+      "item_code": "ERP-HEX-M10-40-304",
+      "price_list": "Standard Selling",
+      "currency": "INR",
+      "selling": 1,
+      "price_list_rate": 14.8,
+      "min_qty": 200,
+      "valid_from": "2026-01-01",
+      "valid_upto": "2027-12-31"
+    },
+    {
+      "name": "IP-0003",
+      "item_code": "ERP-BRG-6205-2RS",
+      "price_list": "Standard Selling",
+      "currency": "INR",
+      "selling": 1,
+      "price_list_rate": 265.0,
+      "min_qty": 1,
+      "valid_from": "2026-01-01",
+      "valid_upto": "2027-12-31"
+    }
+  ],
+  "bins": [
+    {
+      "name": "BIN-0001",
+      "item_code": "ERP-HEX-M10-40-304",
+      "warehouse": "Pune Central - KFH",
+      "actual_qty": 1200,
+      "reserved_qty": 150,
+      "projected_qty": 1050
+    },
+    {
+      "name": "BIN-0002",
+      "item_code": "ERP-BRG-6205-2RS",
+      "warehouse": "Pune Central - KFH",
+      "actual_qty": 48,
+      "reserved_qty": 4,
+      "projected_qty": 44
+    },
+    {
+      "name": "BIN-0003",
+      "item_code": "ERP-FIT-ELB-12-316",
+      "warehouse": "Chennai Hub - KFH",
+      "actual_qty": 18,
+      "reserved_qty": 0,
+      "projected_qty": 18
+    }
+  ],
+  "uom_conversions": [
+    {
+      "name": "UOM-0001",
+      "from_uom": "Box",
+      "to_uom": "Nos",
+      "value": 50
+    },
+    {
+      "name": "UOM-0002",
+      "from_uom": "Pack",
+      "to_uom": "Nos",
+      "value": 25
+    }
+  ]
+}

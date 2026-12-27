@@ -1,0 +1,81 @@
+name: QuoteAI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"127.0.0.1:27017\"}]}); 1 }'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+        command: ["--replSet", "rs0", "--bind_ip_all"]
+
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/quoteai?replicaSet=rs0
+      MONGODB_DB_NAME: quoteai
+      APP_ENV: test
+      JWT_SECRET: ci-test-jwt-secret-key-minimum-64-characters-long-for-validation
+      CSRF_SECRET: ci-test-csrf-secret-key-minimum-64-characters-long-for-validation
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio hypothesis ruff mypy
+
+      - name: Initialize replica set & DB indexes
+        run: |
+          python -c "from pymongo import MongoClient; c = MongoClient('mongodb://127.0.0.1:27017/?directConnection=true'); print(c.admin.command({'replSetInitiate': {'_id': 'rs0', 'members': [{'_id': 0, 'host': '127.0.0.1:27017'}]}}))" || true
+          python -m backend.scripts.init_db
+
+      - name: Lint and type-check backend
+        run: |
+          python -m ruff check backend
+          python -m mypy --follow-imports=silent backend
+
+      - name: Run Golden Acceptance, Extraction & Property Suites
+        run: python -m pytest backend/tests -v --tb=short
+
+      - name: Verify 573-SKU Matching Benchmark
+        run: python backend/scripts/eval_matching.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: TypeScript check, Vitest unit tests & production build
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm test
+          npm run build

@@ -1,0 +1,252 @@
+[
+  {
+    "_id": "als_001",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "CUST-BOLT-M8-316",
+    "alias_normalized": "cust-bolt-m8-316",
+    "product_id": "prd_eval_0001",
+    "sku": "00128",
+    "approved": true
+  },
+  {
+    "_id": "als_002",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "CUST-BOLT-M8-304",
+    "alias_normalized": "cust-bolt-m8-304",
+    "product_id": "prd_eval_0002",
+    "sku": "128",
+    "approved": true
+  },
+  {
+    "_id": "als_003",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "CUST-BRG-6205-C3",
+    "alias_normalized": "cust-brg-6205-c3",
+    "product_id": "prd_eval_0328",
+    "sku": "00205",
+    "approved": true
+  },
+  {
+    "_id": "als_004",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-101",
+    "alias_normalized": "buyer-ref-101",
+    "product_id": "prd_eval_0130",
+    "sku": "KF-F0130",
+    "approved": true
+  },
+  {
+    "_id": "als_005",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-102",
+    "alias_normalized": "buyer-ref-102",
+    "product_id": "prd_eval_0073",
+    "sku": "KF-F0073",
+    "approved": true
+  },
+  {
+    "_id": "als_006",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-103",
+    "alias_normalized": "buyer-ref-103",
+    "product_id": "prd_eval_0379",
+    "sku": "FT-0379",
+    "approved": true
+  },
+  {
+    "_id": "als_007",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-104",
+    "alias_normalized": "buyer-ref-104",
+    "product_id": "prd_eval_0125",
+    "sku": "KF-F0125",
+    "approved": true
+  },
+  {
+    "_id": "als_008",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-105",
+    "alias_normalized": "buyer-ref-105",
+    "product_id": "prd_eval_0231",
+    "sku": "KF-F0231",
+    "approved": true
+  },
+  {
+    "_id": "als_009",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-106",
+    "alias_normalized": "buyer-ref-106",
+    "product_id": "prd_eval_0289",
+    "sku": "KF-NUT0289",
+    "approved": true
+  },
+  {
+    "_id": "als_010",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-107",
+    "alias_normalized": "buyer-ref-107",
+    "product_id": "prd_eval_0423",
+    "sku": "FT-0423",
+    "approved": true
+  },
+  {
+    "_id": "als_011",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-108",
+    "alias_normalized": "buyer-ref-108",
+    "product_id": "prd_eval_0260",
+    "sku": "KF-WSH0260",
+    "approved": true
+  },
+  {
+    "_id": "als_012",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-109",
+    "alias_normalized": "buyer-ref-109",
+    "product_id": "prd_eval_0099",
+    "sku": "KF-F0099",
+    "approved": true
+  },
+  {
+    "_id": "als_013",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-110",
+    "alias_normalized": "buyer-ref-110",
+    "product_id": "prd_eval_0244",
+    "sku": "KF-F0244",
+    "approved": true
+  },
+  {
+    "_id": "als_014",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-111",
+    "alias_normalized": "buyer-ref-111",
+    "product_id": "prd_eval_0319",
+    "sku": "BR-0319",
+    "approved": true
+  },
+  {
+    "_id": "als_015",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-112",
+    "alias_normalized": "buyer-ref-112",
+    "product_id": "prd_eval_0412",
+    "sku": "FT-0412",
+    "approved": true
+  },
+  {
+    "_id": "als_016",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-113",
+    "alias_normalized": "buyer-ref-113",
+    "product_id": "prd_eval_0236",
+    "sku": "KF-F0236",
+    "approved": true
+  },
+  {
+    "_id": "als_017",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-114",
+    "alias_normalized": "buyer-ref-114",
+    "product_id": "prd_eval_0555",
+    "sku": "HW-CLP0555",
+    "approved": true
+  },
+  {
+    "_id": "als_018",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-115",
+    "alias_normalized": "buyer-ref-115",
+    "product_id": "prd_eval_0398",
+    "sku": "FT-0398",
+    "approved": true
+  },
+  {
+    "_id": "als_019",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-116",
+    "alias_normalized": "buyer-ref-116",
+    "product_id": "prd_eval_0118",
+    "sku": "KF-F0118",
+    "approved": true
+  },
+  {
+    "_id": "als_020",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-117",
+    "alias_normalized": "buyer-ref-117",
+    "product_id": "prd_eval_0269",
+    "sku": "KF-NUT0269",
+    "approved": true
+  },
+  {
+    "_id": "als_021",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-118",
+    "alias_normalized": "buyer-ref-118",
+    "product_id": "prd_eval_0205",
+    "sku": "KF-F0205",
+    "approved": false
+  },
+  {
+    "_id": "als_022",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-119",
+    "alias_normalized": "buyer-ref-119",
+    "product_id": "prd_eval_0425",
+    "sku": "FT-0425",
+    "approved": false
+  },
+  {
+    "_id": "als_023",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-120",
+    "alias_normalized": "buyer-ref-120",
+    "product_id": "prd_eval_0344",
+    "sku": "BR-0344",
+    "approved": false
+  },
+  {
+    "_id": "als_024",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-121",
+    "alias_normalized": "buyer-ref-121",
+    "product_id": "prd_eval_0466",
+    "sku": "FT-0466",
+    "approved": false
+  },
+  {
+    "_id": "als_025",
+    "org_id": "org_eval",
+    "customer_id": "cust_eval",
+    "alias_text": "BUYER-REF-122",
+    "alias_normalized": "buyer-ref-122",
+    "product_id": "prd_eval_0472",
+    "sku": "FT-0472",
+    "approved": false
+  }
+]

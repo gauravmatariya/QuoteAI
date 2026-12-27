@@ -1,0 +1,76 @@
+{
+  "model_version": "hybrid-matcher-v1.0.0",
+  "parser_version": "industrial-spec-parser-v1.0.0",
+  "catalog_size": 573,
+  "aliases_count": 25,
+  "eval_lines": 120,
+  "extraction_metrics": {
+    "total_labeled_fields": 334,
+    "correct_fields": 334,
+    "accuracy": 1.0,
+    "per_field": {
+      "bearing_clearance": 1.0,
+      "bearing_seal": 1.0,
+      "diameter_mm": 1.0,
+      "finish": 1.0,
+      "grade": 1.0,
+      "head_style": 1.0,
+      "length_mm": 1.0,
+      "part_code": 1.0,
+      "pitch_mm": 1.0,
+      "qty": 1.0,
+      "standard": 1.0,
+      "thread_size": 1.0,
+      "thread_system": 1.0,
+      "unit": 1.0
+    }
+  },
+  "systems": [
+    {
+      "system": "exact_only",
+      "answerable_count": 72,
+      "top1_accuracy": 0.1528,
+      "recall_at_3": 0.1528,
+      "coverage": 0.1528,
+      "wrong_confident_count": 19,
+      "wrong_confident_rate": 0.1583,
+      "unanswerable_abstention_rate": 1.0,
+      "negative_safety_rate": 0.16,
+      "latency_mean_ms": 0.293,
+      "latency_p50_ms": 0.299,
+      "latency_p95_ms": 0.355,
+      "total_ms": 35.11
+    },
+    {
+      "system": "fuzzy_baseline",
+      "answerable_count": 72,
+      "top1_accuracy": 0.7917,
+      "recall_at_3": 0.9167,
+      "coverage": 0.9167,
+      "wrong_confident_count": 41,
+      "wrong_confident_rate": 0.3417,
+      "unanswerable_abstention_rate": 0.24,
+      "negative_safety_rate": 0.04,
+      "latency_mean_ms": 1.391,
+      "latency_p50_ms": 1.376,
+      "latency_p95_ms": 1.54,
+      "total_ms": 166.94
+    },
+    {
+      "system": "quoteai_hybrid",
+      "answerable_count": 72,
+      "top1_accuracy": 1.0,
+      "recall_at_3": 1.0,
+      "coverage": 1.0,
+      "wrong_confident_count": 0,
+      "wrong_confident_rate": 0.0,
+      "unanswerable_abstention_rate": 1.0,
+      "negative_safety_rate": 1.0,
+      "latency_mean_ms": 20.836,
+      "latency_p50_ms": 20.826,
+      "latency_p95_ms": 20.949,
+      "total_ms": 2500.34
+    }
+  ],
+  "hybrid_misses": []
+}

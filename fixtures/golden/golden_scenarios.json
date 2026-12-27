@@ -1,0 +1,548 @@
+{
+  "fixture_version": "1.0.0",
+  "note": "Strictly fictional industrial supply fixtures and machine-readable expectations for QuoteAI Golden Acceptance Tests 01-30.",
+  "scenarios": {
+    "01": {
+      "name": "Underspecified M8 x 40 SS bolts 2 boxes with multiple stainless grades",
+      "catalog": [
+        {
+          "sku": "G01-M8X40-304",
+          "mpn": "DIN933-M8X40-A2",
+          "brand": "VegaFast",
+          "name": "Hex Bolt M8 x 40 mm DIN 933 SS 304",
+          "description": "Metric Hex Bolt M8 x 40 mm Stainless Steel 304 A2-70 DIN 933",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "304",
+          "dimensions": {"diameter_mm": "8", "length_mm": "40", "pitch_mm": "1.25"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "unit_conversions": {"box": "50"},
+          "moq": "50",
+          "pack_multiple": "50",
+          "cost": "6.00",
+          "standard_price": "9.50",
+          "currency": "INR"
+        },
+        {
+          "sku": "G01-M8X40-316",
+          "mpn": "DIN933-M8X40-A4",
+          "brand": "VegaFast",
+          "name": "Hex Bolt M8 x 40 mm DIN 933 SS 316",
+          "description": "Metric Hex Bolt M8 x 40 mm Stainless Steel 316 A4-70 DIN 933",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "316",
+          "dimensions": {"diameter_mm": "8", "length_mm": "40", "pitch_mm": "1.25"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "unit_conversions": {"box": "50"},
+          "moq": "50",
+          "pack_multiple": "50",
+          "cost": "9.00",
+          "standard_price": "14.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. M8 x 40 SS bolts, 2 boxes",
+      "expected": {
+        "match_state": "needs_confirmation",
+        "auto_confirm": false,
+        "missing_fields_include": ["grade"],
+        "converted_pieces": null,
+        "quote_creation_blocked_full": true
+      }
+    },
+    "02": {
+      "name": "Confirmed 316 hex head M8x1.25x40 DIN 933 2 boxes at 50 pcs/box",
+      "rfq_text": "1. M8 x 1.25 x 40 mm Hex Head Bolt SS316 DIN 933 - 2 boxes (50 pcs/box)",
+      "expected": {
+        "matched_sku": "G01-M8X40-316",
+        "match_state": "exact_candidate",
+        "blocked": false,
+        "converted_pieces": "100",
+        "conversion_evidence_substring": "box"
+      }
+    },
+    "03": {
+      "name": "Grade 316 requested with only 304 in catalog -> blocked regardless of score",
+      "catalog": [
+        {
+          "sku": "G03-M10X35-304",
+          "mpn": "DIN933-M10X35-A2",
+          "brand": "VegaFast",
+          "name": "Hex Bolt M10 x 35 mm DIN 933 SS 304",
+          "description": "Metric Hex Bolt M10 x 35 mm Stainless Steel 304 A2-70 DIN 933",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "304",
+          "dimensions": {"diameter_mm": "10", "length_mm": "35", "pitch_mm": "1.5"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "10.00",
+          "standard_price": "15.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. M10 x 35 mm Hex Bolt SS 316 DIN 933 - 50 pcs",
+      "expected": {
+        "candidate_blocked": true,
+        "block_reason": "GRADE_MISMATCH",
+        "confirm_rejected": true,
+        "auto_confirm": false
+      }
+    },
+    "04": {
+      "name": "Exact MPN matches but buyer description conflicts on length",
+      "catalog": [
+        {
+          "sku": "G04-MPN-40",
+          "mpn": "VF-HEX-8040-A4",
+          "brand": "VegaFast",
+          "name": "Hex Bolt M8 x 40 mm SS 316 DIN 933",
+          "description": "Hex Head Bolt M8 x 40 mm Stainless Steel 316 DIN 933",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "316",
+          "dimensions": {"diameter_mm": "8", "length_mm": "40", "pitch_mm": "1.25"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "9.00",
+          "standard_price": "14.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. VF-HEX-8040-A4 Hex Bolt M8 x 50 mm SS 316 DIN 933 - 40 pcs",
+      "expected": {
+        "auto_confirm": false,
+        "candidate_blocked": true,
+        "block_reason": "LENGTH_MISMATCH",
+        "conflict_attribute": "length_mm",
+        "conflict_status": "different"
+      }
+    },
+    "05": {
+      "name": "Metric length unit equivalence 40 mm requested vs 4 cm catalog",
+      "catalog": [
+        {
+          "sku": "G05-M8-4CM",
+          "mpn": "DIN933-M8X4CM-A4",
+          "brand": "VegaFast",
+          "name": "Hex Bolt M8 x 4 cm DIN 933 SS 316",
+          "description": "Metric Hex Bolt M8 x 4 cm Stainless Steel 316 DIN 933",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "316",
+          "dimensions": {"diameter_mm": "8", "length_cm": "4", "pitch_mm": "1.25"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "9.00",
+          "standard_price": "14.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. M8 x 40 mm Hex Bolt SS 316 DIN 933 - 20 pcs",
+      "expected": {
+        "matched_sku": "G05-M8-4CM",
+        "blocked": false,
+        "attribute": "length_mm",
+        "attribute_status": "converted",
+        "reason_code": "LENGTH_CONVERTED"
+      }
+    },
+    "06": {
+      "name": "Incompatible thread standards BSP vs NPT",
+      "catalog": [
+        {
+          "sku": "G06-NPT-TEE",
+          "mpn": "BR-TEE-05NPT",
+          "brand": "HydroFlow",
+          "name": "1/2 inch NPT Equal Brass Tee Fitting",
+          "description": "1/2 NPT Female Thread Forged Brass Equal Tee Fitting",
+          "family": "fitting",
+          "material": "Brass",
+          "thread": "1/2 NPT",
+          "selling_unit": "pcs",
+          "moq": "5",
+          "pack_multiple": "5",
+          "cost": "120.00",
+          "standard_price": "185.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. 1/2 BSP Equal Brass Tee Fitting - 10 pcs",
+      "expected": {
+        "non_blocked_candidates": 0,
+        "block_reason": "THREAD_SYSTEM_MISMATCH",
+        "auto_confirm": false
+      }
+    },
+    "07": {
+      "name": "Two compatible products with equivalent evidence -> needs_confirmation both visible",
+      "catalog": [
+        {
+          "sku": "G07-BRAND-A",
+          "mpn": "AB-933-M1050-A2",
+          "brand": "ApexBolt",
+          "name": "Hex Bolt M10 x 50 mm DIN 933 SS 304",
+          "description": "Hex Bolt M10 x 50 mm DIN 933 Stainless Steel 304 A2-70",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "304",
+          "dimensions": {"diameter_mm": "10", "length_mm": "50", "pitch_mm": "1.5"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "12.00",
+          "standard_price": "18.00",
+          "currency": "INR"
+        },
+        {
+          "sku": "G07-BRAND-B",
+          "mpn": "VF-933-M1050-A2",
+          "brand": "VanguardFix",
+          "name": "Hex Bolt M10 x 50 mm DIN 933 SS 304",
+          "description": "Hex Bolt M10 x 50 mm DIN 933 Stainless Steel 304 A2-70",
+          "family": "fastener",
+          "standard": "DIN 933",
+          "material": "SS",
+          "grade": "304",
+          "dimensions": {"diameter_mm": "10", "length_mm": "50", "pitch_mm": "1.5"},
+          "head_style": "Hex",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "12.00",
+          "standard_price": "18.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. Hex Bolt M10 x 50 mm DIN 933 SS 304 - 50 pcs",
+      "expected": {
+        "match_state": "needs_confirmation",
+        "min_non_blocked_candidates": 2,
+        "skus_visible": ["G07-BRAND-A", "G07-BRAND-B"]
+      }
+    },
+    "08": {
+      "name": "Leading zero part code 00128 vs 128 preserved strictly",
+      "catalog": [
+        {
+          "sku": "00128",
+          "mpn": "00128",
+          "brand": "VegaFast",
+          "name": "Precision Spacer Bush 00128 SS 316",
+          "description": "Precision Machined Spacer Bush Code 00128 ID 8mm OD 16mm SS316",
+          "family": "hardware",
+          "material": "SS",
+          "grade": "316",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "30.00",
+          "standard_price": "45.00",
+          "currency": "INR"
+        },
+        {
+          "sku": "128",
+          "mpn": "128",
+          "brand": "VegaFast",
+          "name": "Standard Collar Pin 128 Carbon Steel",
+          "description": "Standard Collar Pin Code 128 Carbon Steel Black Oxide",
+          "family": "hardware",
+          "material": "Carbon Steel",
+          "selling_unit": "pcs",
+          "moq": "10",
+          "pack_multiple": "10",
+          "cost": "15.00",
+          "standard_price": "24.00",
+          "currency": "INR"
+        }
+      ],
+      "rfq_text": "1. Part 00128 - 20 pcs",
+      "expected": {
+        "matched_sku": "00128",
+        "not_matched_sku": "128",
+        "extracted_part_code": "00128"
+      }
+    },
+    "09": {
+      "name": "MOQ 120 and pack_multiple 12 for 105 requested pcs",
+      "product": {
+        "sku": "G09-PACK12-MOQ120",
+        "name": "Flange Nut M8 DIN 6923 SS 304",
+        "description": "Serrated Flange Nut M8 DIN 6923 Stainless Steel 304",
+        "family": "fastener",
+        "standard": "DIN 6923",
+        "material": "SS",
+        "grade": "304",
+        "dimensions": {"diameter_mm": "8"},
+        "selling_unit": "pcs",
+        "moq": "120",
+        "pack_multiple": "12",
+        "cost": "6.00",
+        "standard_price": "10.00",
+        "currency": "INR"
+      },
+      "requested_qty": "105",
+      "expected": {
+        "suggested_qty": "120",
+        "preserved_requested_qty": "105",
+        "blocked_before_confirmation": true,
+        "block_code": "MOQ_PACK_VIOLATION",
+        "allowed_after_confirmation": true
+      }
+    },
+    "10": {
+      "name": "Stock ATP 60 vs requested 100 shows 40 shortage",
+      "requested_qty": "100",
+      "stock_on_hand": "70",
+      "stock_reserved": "10",
+      "expected": {
+        "atp_qty": "60",
+        "shortage_qty": "40",
+        "stock_status": "partial",
+        "in_stock": false
+      }
+    },
+    "11": {
+      "name": "Customer price agreement ₹42.00 beats standard ₹50.00 with reference",
+      "standard_price": "50.00",
+      "agreement_price": "42.00",
+      "reference_code": "AGR-G11-2026",
+      "expected": {
+        "unit_price": "42.00",
+        "price_source": "customer_agreement",
+        "price_book_ref": "AGR-G11-2026"
+      }
+    },
+    "12": {
+      "name": "Expired price book with no active standard price blocks issue",
+      "product": {
+        "sku": "G12-EXPIRED-ONLY",
+        "name": "Custom Gasket Sheet 3mm PTFE",
+        "description": "Virgin PTFE Custom Flange Gasket Sheet 3mm",
+        "family": "hardware",
+        "selling_unit": "pcs",
+        "moq": "1",
+        "pack_multiple": "1",
+        "cost": "100.00",
+        "standard_price": null,
+        "currency": "INR"
+      },
+      "expected": {
+        "blocked": true,
+        "block_code": "EXPIRED_PRICE",
+        "submit_or_issue_status": 400
+      }
+    },
+    "13": {
+      "name": "100 pcs x 50.00 with 10% discount and 18% GST exact Decimal totals",
+      "qty": "100",
+      "unit_price": "50.00",
+      "discount_pct": "10",
+      "tax_components": [{"name": "GST", "rate_pct": "18"}],
+      "expected": {
+        "gross_subtotal": "5000.00",
+        "discount_total": "500.00",
+        "net_subtotal": "4500.00",
+        "tax_total": "810.00",
+        "grand_total": "5310.00"
+      }
+    },
+    "14": {
+      "name": "Split CGST 9% + SGST 9% on 4500.00 equals 405.00 each and 5310.00 total",
+      "net_subtotal": "4500.00",
+      "tax_components": [
+        {"name": "CGST", "rate_pct": "9"},
+        {"name": "SGST", "rate_pct": "9"}
+      ],
+      "expected": {
+        "components": [
+          {"name": "CGST", "amount": "405.00"},
+          {"name": "SGST", "amount": "405.00"}
+        ],
+        "net_subtotal": "4500.00",
+        "tax_total": "810.00",
+        "grand_total": "5310.00"
+      }
+    },
+    "15": {
+      "name": "Cost 80.00 vs net 100.00 gives 20.00% margin below 25.00% floor -> approval required",
+      "cost": "80.00",
+      "unit_price": "100.00",
+      "qty": "10",
+      "min_margin_pct": "25.00",
+      "expected": {
+        "margin_pct": "20.00",
+        "flag_code": "LOW_MARGIN",
+        "status_after_submit": "review_required",
+        "issue_blocked_until_approved": true
+      }
+    },
+    "16": {
+      "name": "Rounding edge 0.05 net at 10% tax ROUND_HALF_UP -> tax 0.01 total 0.06",
+      "qty": "1",
+      "unit_price": "0.05",
+      "tax_components": [{"name": "GST", "rate_pct": "10"}],
+      "expected": {
+        "net_subtotal": "0.05",
+        "tax_total": "0.01",
+        "grand_total": "0.06"
+      }
+    },
+    "17": {
+      "name": "USD price rate on INR quotation blocked by CURRENCY_MISMATCH",
+      "quote_currency": "INR",
+      "product_currency": "USD",
+      "unit_price": "12.00",
+      "expected": {
+        "block_code": "CURRENCY_MISMATCH",
+        "submit_blocked_status": 400
+      }
+    },
+    "18": {
+      "name": "Scanned illegible quantity image requires human confirmation and never invents digits",
+      "scan_file": "fixtures/golden/golden_illegible_scan.png",
+      "expected": {
+        "requires_ocr_confirmation": true,
+        "qty_initially": null,
+        "confirm_blocked_before_human_edit": true,
+        "confirm_succeeds_after_ocr_confirmed": true
+      }
+    },
+    "19": {
+      "name": "Duplicate RFQ upload rejected and Idempotency-Key prevents duplicate lines/quote numbers",
+      "expected": {
+        "duplicate_doc_status": 409,
+        "duplicate_doc_code": "DUPLICATE_DOCUMENT",
+        "idempotent_same_rfq_id": true,
+        "idempotent_same_quote_number": true
+      }
+    },
+    "20": {
+      "name": "10-line RFQ with 8 confirmed and 2 unresolved blocks full issue, allows explicit partial",
+      "total_lines": 10,
+      "confirmed_lines": 8,
+      "unresolved_lines": 2,
+      "partial_reason": "Awaiting buyer grade confirmation for 2 fastener lines",
+      "expected": {
+        "full_quote_status": 400,
+        "full_quote_code": "UNRESOLVED_LINES",
+        "missing_reason_status": 400,
+        "missing_reason_code": "PARTIAL_REASON_REQUIRED",
+        "quoted_lines_count": 8,
+        "excluded_lines_count": 2,
+        "status_after_submit": "review_required",
+        "issue_blocked_before_approval": true
+      }
+    },
+    "21": {
+      "name": "Price edit after approval creates v+1 requiring review while v stays intact",
+      "expected": {
+        "v1_preserved": true,
+        "v2_status": "draft",
+        "v2_requires_approval_before_issue": true,
+        "v1_status_after_v2_issued": "superseded"
+      }
+    },
+    "22": {
+      "name": "Stale lock_version and concurrent issue conflict -> 409 STALE_VERSION_CONFLICT, max 1 number",
+      "expected": {
+        "stale_edit_status": 409,
+        "stale_edit_code": "STALE_VERSION_CONFLICT",
+        "concurrent_success_count": 1,
+        "concurrent_conflict_count": 1
+      }
+    },
+    "23": {
+      "name": "Viewer RBAC 403 denied and cross-tenant export/read denied",
+      "expected": {
+        "viewer_approve_status": 403,
+        "cross_tenant_statuses": [403, 404]
+      }
+    },
+    "24": {
+      "name": "Customer PDF and XLSX exact totals with zero cost, margin, internal notes, or match scores",
+      "internal_notes_marker": "SECRET-INTERNAL-MARKER-9988",
+      "expected": {
+        "forbidden_substrings": [
+          "SECRET-INTERNAL-MARKER-9988",
+          "unit_cost_snapshot",
+          "margin_pct",
+          "Match Score",
+          "67.50"
+        ]
+      }
+    },
+    "25": {
+      "name": "200 long product descriptions across multiple PDF pages with INR symbol and exact total reconciliation",
+      "csv_file": "fixtures/golden/golden_200_lines.csv",
+      "expected": {
+        "line_count": 200,
+        "min_pdf_pages": 6,
+        "currency_symbol_present": true,
+        "header_repeated": true
+      }
+    },
+    "26": {
+      "name": "Spreadsheet formula injection sanitized to literal strings while numbers stay numeric",
+      "csv_file": "fixtures/golden/golden_formula_injection.csv",
+      "dangerous_prefixes": ["=", "+", "-", "@"],
+      "expected": {
+        "xlsx_formulas_neutralized": true,
+        "monetary_cells_numeric": true
+      }
+    },
+    "27": {
+      "name": "Reset password revokes old link & sessions; remove member revokes access while others keep working",
+      "expected": {
+        "reuse_reset_token_status": 400,
+        "old_session_status": 401,
+        "removed_member_status": [401, 403],
+        "remaining_member_status": 200
+      }
+    },
+    "28": {
+      "name": "ERPNext unreachable/failing sync preserves catalog and leaves CSV import working",
+      "bad_erpnext_url": "http://127.0.0.1:9",
+      "expected": {
+        "catalog_uncorrupted": true,
+        "csv_import_still_works": true
+      }
+    },
+    "29": {
+      "name": "Sales rep without cost permission gets scrubbed payloads/exports while margin policy runs server-side",
+      "cost": "77.00",
+      "unit_price": "100.00",
+      "min_margin_pct": "25.00",
+      "expected": {
+        "scrubbed_keys": ["cost", "unit_cost_snapshot", "margin_pct"],
+        "server_flag_code": "LOW_MARGIN"
+      }
+    },
+    "30": {
+      "name": "Issue after expiry or material change blocked until validity renewed and re-approved",
+      "expected": {
+        "expired_issue_status": 400,
+        "expired_issue_code": "QUOTE_EXPIRED",
+        "material_change_status": 409,
+        "material_change_code": "MATERIAL_CHANGE_REQUIRES_APPROVAL",
+        "renewed_v2_issues": true
+      }
+    }
+  }
+}

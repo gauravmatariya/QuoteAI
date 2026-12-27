@@ -1,0 +1,204 @@
+{
+  "company": "Kestrel Fasteners & Hardware Pvt Ltd",
+  "customer": "Aarav Precision Engineering Pvt Ltd",
+  "currency": "INR",
+  "pricing": {
+    "lines": [
+      {
+        "line_no": 1,
+        "rfq_line_id": null,
+        "product_id": "prd_sample_8",
+        "sku": "KFH-BRG-6205-2RS",
+        "description": "Deep Groove Ball Bearing 6205-2RS (25x52x15 mm)",
+        "requested_qty": "20",
+        "quoted_qty": "20",
+        "selling_unit": "pcs",
+        "moq": "2",
+        "pack_multiple": "1",
+        "unit_price": "245.00",
+        "price_source": "customer_agreement",
+        "price_reference": "AGR-APE-2026",
+        "gross_amount": "4900.00",
+        "discount_pct": "0.00",
+        "discount_amount": "0.00",
+        "net_amount": "4900.00",
+        "tax_components": [
+          {
+            "name": "CGST",
+            "rate_pct": "9.00",
+            "amount": "441.00"
+          },
+          {
+            "name": "SGST",
+            "rate_pct": "9.00",
+            "amount": "441.00"
+          }
+        ],
+        "tax_amount": "882.00",
+        "line_total": "5782.00",
+        "unit_cost_snapshot": "185.00",
+        "margin_pct": "24.49",
+        "stock_available": "110",
+        "stock_shortage": "0",
+        "stock_location": "Pune Central Warehouse",
+        "stock_captured_at": "2026-12-27T08:00:00+00:00",
+        "stock_stale": false,
+        "lead_time_note": "2 days lead time",
+        "moq_suggested_qty": null,
+        "qty_change_confirmed": false
+      },
+      {
+        "line_no": 2,
+        "rfq_line_id": null,
+        "product_id": "prd_sample_1",
+        "sku": "KFH-HEX-M10X40-304",
+        "description": "Hex Bolt M10 x 40 mm DIN 933 SS 304",
+        "requested_qty": "200",
+        "quoted_qty": "200",
+        "selling_unit": "pcs",
+        "moq": "50",
+        "pack_multiple": "50",
+        "unit_price": "14.50",
+        "price_source": "customer_agreement",
+        "price_reference": "AGR-APE-2026",
+        "gross_amount": "2900.00",
+        "discount_pct": "0.00",
+        "discount_amount": "0.00",
+        "net_amount": "2900.00",
+        "tax_components": [
+          {
+            "name": "CGST",
+            "rate_pct": "9.00",
+            "amount": "261.00"
+          },
+          {
+            "name": "SGST",
+            "rate_pct": "9.00",
+            "amount": "261.00"
+          }
+        ],
+        "tax_amount": "522.00",
+        "line_total": "3422.00",
+        "unit_cost_snapshot": "11.50",
+        "margin_pct": "20.69",
+        "stock_available": "2200",
+        "stock_shortage": "0",
+        "stock_location": "Pune Central Warehouse",
+        "stock_captured_at": "2026-12-27T08:00:00+00:00",
+        "stock_stale": false,
+        "lead_time_note": "2 days lead time",
+        "moq_suggested_qty": null,
+        "qty_change_confirmed": false
+      },
+      {
+        "line_no": 3,
+        "rfq_line_id": null,
+        "product_id": "prd_sample_4",
+        "sku": "KFH-HEX-M8X40-304",
+        "description": "Hex Bolt M8 x 40 mm DIN 933 SS 304",
+        "requested_qty": "100",
+        "quoted_qty": "100",
+        "selling_unit": "pcs",
+        "moq": "50",
+        "pack_multiple": "50",
+        "unit_price": "11.00",
+        "price_source": "standard_price",
+        "price_reference": "Standard Catalogue Price",
+        "gross_amount": "1100.00",
+        "discount_pct": "0.00",
+        "discount_amount": "0.00",
+        "net_amount": "1100.00",
+        "tax_components": [
+          {
+            "name": "CGST",
+            "rate_pct": "9.00",
+            "amount": "99.00"
+          },
+          {
+            "name": "SGST",
+            "rate_pct": "9.00",
+            "amount": "99.00"
+          }
+        ],
+        "tax_amount": "198.00",
+        "line_total": "1298.00",
+        "unit_cost_snapshot": "7.40",
+        "margin_pct": "32.73",
+        "stock_available": "3000",
+        "stock_shortage": "0",
+        "stock_location": "Pune Central Warehouse",
+        "stock_captured_at": "2026-12-27T08:00:00+00:00",
+        "stock_stale": false,
+        "lead_time_note": "2 days lead time",
+        "moq_suggested_qty": null,
+        "qty_change_confirmed": false
+      },
+      {
+        "line_no": 4,
+        "rfq_line_id": null,
+        "product_id": "prd_sample_11",
+        "sku": "KFH-FIT-ELB-12-316",
+        "description": "1/2 inch BSP Male Elbow Fitting SS 316",
+        "requested_qty": "3",
+        "quoted_qty": "5",
+        "selling_unit": "pcs",
+        "moq": "5",
+        "pack_multiple": "5",
+        "unit_price": "215.00",
+        "price_source": "standard_price",
+        "price_reference": "Standard Catalogue Price",
+        "gross_amount": "1075.00",
+        "discount_pct": "0.00",
+        "discount_amount": "0.00",
+        "net_amount": "1075.00",
+        "tax_components": [
+          {
+            "name": "CGST",
+            "rate_pct": "9.00",
+            "amount": "96.75"
+          },
+          {
+            "name": "SGST",
+            "rate_pct": "9.00",
+            "amount": "96.75"
+          }
+        ],
+        "tax_amount": "193.50",
+        "line_total": "1268.50",
+        "unit_cost_snapshot": "145.00",
+        "margin_pct": "32.56",
+        "stock_available": "60",
+        "stock_shortage": "0",
+        "stock_location": "Pune Central Warehouse",
+        "stock_captured_at": "2026-12-27T08:00:00+00:00",
+        "stock_stale": false,
+        "lead_time_note": "3 days lead time",
+        "moq_suggested_qty": null,
+        "qty_change_confirmed": true
+      }
+    ],
+    "charges": [],
+    "totals": {
+      "gross_subtotal": "9975.00",
+      "discount_total": "0.00",
+      "net_subtotal": "9975.00",
+      "tax_breakdown": [
+        {
+          "name": "CGST",
+          "rate_pct": "9.00",
+          "amount": "897.75"
+        },
+        {
+          "name": "SGST",
+          "rate_pct": "9.00",
+          "amount": "897.75"
+        }
+      ],
+      "tax_total": "1795.50",
+      "charges_total": "0.00",
+      "grand_total": "11770.50",
+      "margin_pct": "25.16"
+    },
+    "policy_flags": []
+  }
+}
